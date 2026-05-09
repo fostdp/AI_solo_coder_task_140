@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>乐谱可视化播放器 & 编辑器</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="header-content">
+        <h1>🎵 乐谱可视化播放器</h1>
+        <p class="subtitle">聆听美妙音乐，创作属于你的旋律</p>
+      </div>
+      <div class="header-actions">
+        <button id="newSongBtn" class="header-btn">
+          <span class="icon">📝</span> 新建曲目
+        </button>
+      </div>
+    </header>
+
+    <div class="main-content">
+      <div class="sidebar">
+        <h2>曲目列表</h2>
+        <div class="song-list" id="songList"></div>
+        <div class="sidebar-footer">
+          <small>内置曲目和自定义曲目</small>
+        </div>
+      </div>
+
+      <div class="player-area">
+        <div class="song-info">
+          <div class="song-title-section">
+            <h2 id="currentSongName">请选择或新建一首曲目</h2>
+            <div class="stats" id="statsDisplay"></div>
+          </div>
+          <div class="instrument-control">
+            <label for="instrumentSelect">乐器：</label>
+            <select id="instrumentSelect" disabled>
+              <option value="piano">钢琴</option>
+              <option value="violin">小提琴</option>
+              <option value="trumpet">小号</option>
+              <option value="flute">长笛</option>
+              <option value="organ">管风琴</option>
+              <option value="bass">贝斯</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="editor-controls" id="editorControls">
+          <div class="edit-mode-toggle">
+            <button id="editModeBtn" class="control-btn edit-btn" disabled>
+              <span class="icon">✏️</span> 编辑模式
+            </button>
+            <button id="exportMidiBtn" class="control-btn export-btn" disabled>
+              <span class="icon">🎼</span> 导出MIDI
+            </button>
+            <button id="saveSongBtn" class="control-btn save-btn" disabled>
+              <span class="icon">💾</span> 保存曲目
+            </button>
+          </div>
+          
+          <div class="note-controls" id="noteControls">
+            <div class="control-group">
+              <label>音符时长：</label>
+              <div class="duration-buttons">
+                <button class="duration-btn" data-duration="0.25">♪♪ 十六分</button>
+                <button class="duration-btn" data-duration="0.5">♪ 八分</button>
+                <button class="duration-btn active" data-duration="1">♩ 四分</button>
+                <button class="duration-btn" data-duration="2">𝅗𝅥 二分</button>
+                <button class="duration-btn" data-duration="4">𝅝 全音符</button>
+              </div>
+            </div>
+            <div class="control-group">
+              <label>操作：</label>
+              <button id="deleteNoteBtn" class="action-btn danger" disabled>
+                <span class="icon">🗑️</span> 删除音符
+              </button>
+              <button id="clearAllBtn" class="action-btn warning" disabled>
+                <span class="icon">🔄</span> 清空
+              </button>
+              <button id="previewNoteBtn" class="action-btn preview">
+                <span class="icon">🔊</span> 试听
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="sheet-music-container">
+          <canvas id="sheetMusicCanvas"></canvas>
+        </div>
+
+        <div class="controls">
+          <button id="playBtn" class="control-btn play-btn" disabled>
+            <span class="icon">▶</span> 播放
+          </button>
+          <button id="pauseBtn" class="control-btn pause-btn" disabled>
+            <span class="icon">⏸</span> 暂停
+          </button>
+          <button id="stopBtn" class="control-btn stop-btn" disabled>
+            <span class="icon">⏹</span> 停止
+          </button>
+          <button id="likeBtn" class="control-btn like-btn" disabled>
+            <span class="icon">❤</span> 喜欢
+          </button>
+        </div>
+
+        <div class="tempo-control">
+          <label for="tempoSlider">速度: <span id="tempoValue">100</span>%</label>
+          <input type="range" id="tempoSlider" min="50" max="200" value="100" step="10">
+        </div>
+
+        <div class="edit-tempo-control" id="editTempoControl">
+          <label for="songTempoInput">曲速 (BPM): </label>
+          <input type="number" id="songTempoInput" min="40" max="240" value="120" disabled>
+        </div>
+      </div>
+    </div>
+
+    <div id="saveModal" class="modal hidden">
+      <div class="modal-content">
+        <h3>保存曲目</h3>
+        <div class="form-group">
+          <label for="songNameInput">曲目名称：</label>
+          <input type="text" id="songNameInput" placeholder="输入曲目名称">
+        </div>
+        <div class="modal-buttons">
+          <button id="confirmSaveBtn" class="control-btn save-btn">保存</button>
+          <button id="cancelSaveBtn" class="control-btn">取消</button>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      <p>🎹 Web Audio API 合成 | 🎨 Canvas 绘制 | 💾 支持自定义创作与MIDI导出</p>
+    </footer>
+  </div>
+
+  <script src="audio.js"></script>
+  <script src="visualizer.js"></script>
+  <script src="midi.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

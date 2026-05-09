@@ -1,0 +1,12 @@
+{
+  "songs": {
+    "twinkle-twinkle": {
+      "playCount": 1,
+      "likes": 1
+    },
+    "ode-to-joy": {
+      "playCount": 1,
+      "likes": 0
+    }
+  }
+}
